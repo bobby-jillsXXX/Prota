@@ -6,7 +6,7 @@
 			name="viewport"
 			content="width=device-width, initial-scale=1.0, shrink-to-fit=no"
 		/>
-		<title>Scramjet</title>
+		<title>VENERABLE</title>
 
 		<link rel="shortcut icon" content="favicon.webp" />
 	
@@ -20,47 +20,105 @@
 	</head>
 
 	<body>
-		<div title="Scramjet Logo" class="flex-center logo-wrapper header-center">
-			<img class="logo" src="sj.png" alt="Scramjet" />
-			<h1>Scramjet | MW</h1>
+		<div class="page-content">
+			<button id="sj-sidebar-toggle" class="sidebar-toggle" aria-label="Open navigation menu" type="button">
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+					<path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+				</svg>
+			</button>
+		<button id="sj-sidebar-toggle-frame" class="sidebar-toggle-frame" aria-label="Open navigation menu" type="button" hidden>
+			<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+				<path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+			</svg>
+		</button>
+		<div id="sj-sidebar-overlay" class="sidebar-overlay" hidden></div>
+		<aside id="sj-sidebar" class="sidebar" aria-label="Site navigation">
+			<div class="sidebar-header">
+				<span>Navigation</span>
+				<button id="sj-sidebar-close" class="sidebar-close" aria-label="Close navigation" type="button">
+					<span aria-hidden="true">×</span>
+				</button>
+			</div>
+			<nav class="sidebar-nav sidebar-main-panel">
+				<button class="sidebar-button" data-action="home" type="button">
+					<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+						<path d="M3 11.5L12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-8.5Z" fill="currentColor" />
+					</svg>
+					<span>Home</span>
+				</button>
+				<button class="sidebar-button" data-action="open-games" type="button">
+					<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+						<path d="M7 4h10v2H7V4Zm-1 4h12v2H6V8Zm1 4h10v2H7v-2Zm-1 4h12v2H6v-2Z" fill="currentColor" />
+					</svg>
+					<span>Games</span>
+				</button>
+				<button class="sidebar-button" data-action="movies" type="button">
+					<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+						<path d="M4 4h16v12H4z" fill="none" stroke="currentColor" stroke-width="2" />
+						<path d="M8 18h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+					</svg>
+					<span>Movies</span>
+				</button>
+				<button class="sidebar-button" data-action="more" type="button">
+					<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+						<circle cx="12" cy="12" r="2" fill="currentColor" />
+						<circle cx="19" cy="12" r="2" fill="currentColor" />
+						<circle cx="5" cy="12" r="2" fill="currentColor" />
+					</svg>
+					<span>More</span>
+				</button>
+			</nav>
+			<div class="sidebar-panel sidebar-games-panel" hidden>
+				<div class="sidebar-panel-header">
+					<button id="sj-sidebar-back" class="sidebar-back" aria-label="Back to main navigation" type="button">
+						<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+							<path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+						</svg>
+					</button>
+					<span>Games</span>
+				</div>
+				<nav class="sidebar-nav">
+					<button class="sidebar-button" data-search="crazy games" type="button">
+						<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+							<path d="M4 5h16v14H4z" fill="none" stroke="currentColor" stroke-width="2" />
+							<path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+						</svg>
+						<span>Crazy Games</span>
+					</button>
+					<button class="sidebar-button" data-url="https://cdn.jsdelivr.net/gh/carls-math-class/168736-science@main/doesn.svg" data-external="true" type="button">
+						<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+							<circle cx="12" cy="12" r="8" fill="currentColor" />
+							<path d="M8 12h8" stroke="#111" stroke-width="2" stroke-linecap="round" />
+						</svg>
+						<span>Classic Arcade</span>
+					</button>
+				</nav>
+			</div>
+		</aside>
+		<div class="flex-center header-center">
+			<h1>VENERABLE</h1>
+
+		<h2>Welcome to VENERABLE</h2> 
 		</div>
 		<div class="flex-center desc left-margin">
 			<p>
 				Scramjet is an experimental interception based web proxy designed to
-				evade internet censorship, bypass arbitrary web browser restrictions and
-				innovate web proxy technologies.
+				evade internet censorship, bypass arbitrary web 
 			</p>
 		</div>
 
 		<form id="sj-form" class="flex-center">
 			<input
 				id="sj-search-engine"
-				value="https://www.google.com/search?q=%s"
+				value="https://duckduckgo.com/?q=%s"
 				type="hidden"
 			/>
-			<input id="sj-address" type="text" placeholder="Search the web freely" />
+			<input id="sj-address" type="text" placeholder="Search the web freely with DuckDuckGo" />
 		</form>
 		<div class="desc left-margin">
 			<p id="sj-error"></p>
 			<pre id="sj-error-code"></pre>
 		</div>
-		<footer>
-			<div>
-				<a
-					title="The Mercury Workshop GitHub organization"
-					href="https://github.com/MercuryWorkshop"
-					>Mercury Workshop</a
-				>
-				<a
-					title="The example demo app for Scramjet"
-					href="https://github.com/MercuryWorkshop/Scramjet-Demo"
-					>GitHub</a
-				>
-				<a title="License information" href="credits.html">Credits</a>
-			</div>
-			<div>
-				<span>Scramjet &copy; MW 2025</span>
-			</div>
-		</footer>
+		</div>
 	</body>
 </html>

@@ -6,6 +6,7 @@
  * @returns {string} Fully qualified URL
  */
 function search(input, template) {
+	input = input.trim();
 	try {
 		// input is a valid URL:
 		// eg: https://example.com, https://example.com/test?q=param
@@ -15,13 +16,20 @@ function search(input, template) {
 	}
 
 	try {
-		// input is a valid URL when http:// is added to the start:
-		// eg: example.com, https://example.com/test?q=param
-		const url = new URL(`http://${input}`);
-		// only if the hostname has a TLD/subdomain
-		if (url.hostname.includes(".")) return url.toString();
+		// input is a valid URL when https:// is added to the start:
+		// eg: example.com, www.example.com
+		const httpsUrl = new URL(`https://${input}`);
+		if (httpsUrl.hostname.includes(".")) return httpsUrl.toString();
 	} catch (err) {
-		// input was not valid URL
+		// input was not valid HTTPS URL
+	}
+
+	try {
+		// fallback to http:// for hostnames without HTTPS availability
+		const httpUrl = new URL(`http://${input}`);
+		if (httpUrl.hostname.includes(".")) return httpUrl.toString();
+	} catch (err) {
+		// input was not valid HTTP URL
 	}
 
 	// input may have been a valid URL, however the hostname was invalid
